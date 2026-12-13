@@ -1,26 +1,44 @@
 {
-  "name": "priyen-parekh-portfolio-v3",
+  "name": "priyen-portfolio",
   "private": true,
-  "version": "3.0.0",
-  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.14"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "check": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "preview": "serve out --no-clipboard -l tcp://127.0.0.1:4173",
+    "test": "playwright test",
+    "resume": "python3 scripts/resume.py && node scripts/previews.mjs --resume",
+    "previews": "node scripts/previews.mjs",
+    "branding": "node scripts/field.mjs && node scripts/branding.mjs",
+    "audit:home": "lighthouse http://127.0.0.1:4173 --chrome-flags=--headless --output=html --output-path=./lighthouse.html",
+    "frame": "node scripts/portrait-frame.mjs"
   },
   "dependencies": {
-    "framer-motion": "^11.0.0",
-    "lucide-react": "^0.383.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "lucide-react": "1.91.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.4",
-    "vite": "^5.3.0"
+    "@axe-core/playwright": "4.14.1",
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "lighthouse": "13.8.0",
+    "prettier": "3.10.2",
+    "serve": "14.2.8",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3"
   }
 }
